@@ -97,7 +97,7 @@ app.post('/stripe/checkout', requireAuth, async (req, res) => {
       mode: 'payment',
       customer_email: email,
       line_items: [{ price: PRICE_ID, quantity: 1 }],
-      success_url: `${APP_URL}/app.html?payment=success`,
+      success_url: `${APP_URL}/login.html?payment=success`,
       cancel_url:  `${APP_URL}/pricing.html?payment=cancelled`,
       metadata: { user_id: req.user.id }
     });
